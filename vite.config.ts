@@ -204,13 +204,13 @@ const vitePWA = VitePWA({
     categories: ["lifestyle", "health", "productivity"],
     icons: [
       {
-        src: "/manus-storage/pwa-192x192_455db248.png",
+        src: "/brand/lifewoven-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any maskable",
       },
       {
-        src: "/manus-storage/pwa-512x512_ffd77718.png",
+        src: "/brand/lifewoven-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any maskable",

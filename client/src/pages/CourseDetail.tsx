@@ -1,6 +1,7 @@
 import { useLocation, useRoute } from "wouter";
 import DOMPurify from "dompurify";
 import Nav from "@/components/Nav";
+import InlineSignInNotice from "@/components/InlineSignInNotice";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, Clock, BookOpen, PenLine, CheckCircle2, Download, Loader2, Shield } from "lucide-react";
@@ -8,7 +9,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useAdminPreview } from "@/contexts/AdminPreviewContext";
-import { useState } from "react";
+import React, { useState } from "react";
 import { alignmentFundamentals, meaningFoundation, alignmentCurrent, identityInMotion, type CourseData } from "@/data/courseData";
 import { redeemAndOpenDownload } from "@/lib/secureDownload";
 
@@ -64,7 +65,8 @@ export default function CourseDetail() {
   const [, params] = useRoute("/course/:id");
   const courseId = params?.id ?? "";
   const course = COURSES[courseId];
-  const { user } = useAuth();
+  const { user, loading, isAuthenticated } = useAuth();
+  const canReadLessons = !loading && isAuthenticated;
   const [, navigate] = useLocation();
   const { data: myOrders } = trpc.paypalOrders.getMyOrders.useQuery(undefined, { enabled: !!user });
   const { data: storeProducts } = trpc.store.getProducts.useQuery();
@@ -215,6 +217,14 @@ export default function CourseDetail() {
           <h2 className="font-serif text-2xl font-light text-foreground mb-3">PDF-first delivery</h2>
           <p className="text-base text-muted-foreground font-light leading-relaxed">This course is delivered as a complete PDF with the full lesson bodies, exercises, and prompts. The outline below is a guide to what is included; use the download above to begin reading.</p>
         </div>
+        {loading ? (
+          <p role="status" className="text-sm text-muted-foreground mb-8">Checking your session…</p>
+        ) : !isAuthenticated ? (
+          <InlineSignInNotice
+            title="Continue the course in your private space"
+            description="Explore the course overview and excerpts here. Sign in to read the lessons and continue with your own reflections and practice."
+          />
+        ) : null}
         {/* PDF contents */}
         <div>
           <h2 className="font-serif text-2xl font-light text-foreground mb-6">Inside the PDF</h2>
@@ -236,6 +246,7 @@ export default function CourseDetail() {
                         </div>
                         <BookOpen className="h-4 w-4 text-muted-foreground group-open:text-foreground transition-colors shrink-0" />
                       </summary>
+                      {canReadLessons && (
                       <div className="px-4 sm:px-5 pb-5 pt-2 space-y-5">
                         <div>
                           <p className="text-xs font-mono tracking-widest text-muted-foreground uppercase mb-3">Teaching</p>
@@ -268,6 +279,7 @@ export default function CourseDetail() {
                           </div>
                         )}
                       </div>
+                      )}
                     </details>
                   ))}
                 </div>

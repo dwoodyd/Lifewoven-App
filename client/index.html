@@ -3,12 +3,15 @@
 
   <head>
     <meta charset="UTF-8" />
+    <script src="/api/platform/config.js"></script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/png" href="/manus-storage/lifewoven-original-mark_811eea16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/lifewoven-32.png?v=20261216" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/brand/lifewoven-512.png?v=20261216" />
+    <link rel="shortcut icon" href="/favicon.ico?v=20261216" />
     <link rel="canonical" href="https://app.lifewoven.click/" />
-    <link rel="apple-touch-icon" href="/manus-storage/apple-touch-icon_6ad5dd2f.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/brand/lifewoven-180.png?v=20261216" sizes="180x180" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://app.lifewoven.click" />
@@ -36,7 +39,7 @@
     <meta name="apple-mobile-web-app-title" content="Lifewoven" />
     <!-- Splash screen colors for iOS -->  
     <meta name="msapplication-TileColor" content="#1a1714" />
-    <meta name="msapplication-TileImage" content="/manus-storage/lifewoven-original-mark_811eea16.png" />
+    <meta name="msapplication-TileImage" content="/brand/lifewoven-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -159,8 +162,9 @@
     <!-- Analytics: only loaded when VITE_ANALYTICS_ENDPOINT and VITE_ANALYTICS_WEBSITE_ID are set -->
     <script>
       (function() {
-        var endpoint = "%VITE_ANALYTICS_ENDPOINT%";
-        var websiteId = "%VITE_ANALYTICS_WEBSITE_ID%";
+        var config = window.__LIFEWOVEN_PUBLIC_CONFIG__ || {};
+        var endpoint = config.analyticsEndpoint || "%VITE_ANALYTICS_ENDPOINT%";
+        var websiteId = config.analyticsWebsiteId || "%VITE_ANALYTICS_WEBSITE_ID%";
         // Vite replaces env vars at build time; if they start with '%' the var was not set
         if (!endpoint || endpoint.charAt(0) === '%' || !websiteId || websiteId.charAt(0) === '%') return;
         var s = document.createElement('script');

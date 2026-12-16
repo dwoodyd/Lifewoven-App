@@ -1,0 +1,214 @@
+{
+  "routes": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/audit"
+    },
+    {
+      "path": "/pricing"
+    },
+    {
+      "path": "/about"
+    },
+    {
+      "path": "/sources"
+    },
+    {
+      "path": "/login"
+    },
+    {
+      "path": "/signin"
+    },
+    {
+      "path": "/signup"
+    },
+    {
+      "path": "/auth"
+    },
+    {
+      "path": "/auth/callback"
+    },
+    {
+      "path": "/dashboard"
+    },
+    {
+      "path": "/profile"
+    },
+    {
+      "path": "/state"
+    },
+    {
+      "path": "/story"
+    },
+    {
+      "path": "/standards"
+    },
+    {
+      "path": "/habits"
+    },
+    {
+      "path": "/strategy"
+    },
+    {
+      "path": "/stewardship"
+    },
+    {
+      "path": "/pathways"
+    },
+    {
+      "path": "/pathway/:slug"
+    },
+    {
+      "path": "/weave"
+    },
+    {
+      "path": "/weave/:id"
+    },
+    {
+      "path": "/journal"
+    },
+    {
+      "path": "/journal/:id"
+    },
+    {
+      "path": "/goals"
+    },
+    {
+      "path": "/oracle"
+    },
+    {
+      "path": "/store"
+    },
+    {
+      "path": "/course/:id"
+    },
+    {
+      "path": "/product/:id"
+    },
+    {
+      "path": "/community"
+    },
+    {
+      "path": "/character"
+    },
+    {
+      "path": "/character/:id"
+    },
+    {
+      "path": "/mood-rhythm"
+    },
+    {
+      "path": "/mood"
+    },
+    {
+      "path": "/library"
+    },
+    {
+      "path": "/library/:slug"
+    },
+    {
+      "path": "/resources"
+    },
+    {
+      "path": "/today"
+    },
+    {
+      "path": "/assessment"
+    },
+    {
+      "path": "/survey"
+    },
+    {
+      "path": "/ground-check"
+    },
+    {
+      "path": "/check-in"
+    },
+    {
+      "path": "/settings"
+    },
+    {
+      "path": "/downloads"
+    },
+    {
+      "path": "/referrals"
+    },
+    {
+      "path": "/beta"
+    },
+    {
+      "path": "/apply"
+    },
+    {
+      "path": "/invite/:code"
+    },
+    {
+      "path": "/subscription/success"
+    },
+    {
+      "path": "/first-honest-week"
+    },
+    {
+      "path": "/dimensions"
+    },
+    {
+      "path": "/my-library"
+    },
+    {
+      "path": "/my-library/:id"
+    },
+    {
+      "path": "/reading-bridge"
+    },
+    {
+      "path": "/ground"
+    },
+    {
+      "path": "/ground/ground-check"
+    },
+    {
+      "path": "/ground/enter-the-ground"
+    },
+    {
+      "path": "/ground/return"
+    },
+    {
+      "path": "/ground/state"
+    },
+    {
+      "path": "/ground/prayers"
+    },
+    {
+      "path": "/ground/gratitude"
+    },
+    {
+      "path": "/ground/words"
+    },
+    {
+      "path": "/ground/insights"
+    },
+    {
+      "path": "/ground/library"
+    },
+    {
+      "path": "/ground/library/:slug"
+    },
+    {
+      "path": "/legal/terms"
+    },
+    {
+      "path": "/legal/privacy"
+    },
+    {
+      "path": "/legal/refunds"
+    },
+    {
+      "path": "/support"
+    },
+    {
+      "path": "/admin"
+    }
+  ]
+}

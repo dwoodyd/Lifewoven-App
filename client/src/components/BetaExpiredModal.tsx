@@ -12,13 +12,15 @@ export function BetaExpiredModal() {
   const [, navigate] = useLocation();
 
   useEffect(() => {
-    if (isExpired) {
-      const dismissed = sessionStorage.getItem(DISMISSED_KEY);
-      if (!dismissed) setOpen(true);
+    if (!isExpired) {
+      setOpen(false);
+      return;
     }
+    const dismissed = sessionStorage.getItem(DISMISSED_KEY);
+    setOpen(!dismissed);
   }, [isExpired]);
 
-  if (!open) return null;
+  if (!open || !isExpired) return null;
 
   function dismiss() {
     sessionStorage.setItem(DISMISSED_KEY, "1");

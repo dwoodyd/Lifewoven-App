@@ -7,6 +7,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { useAuth } from "./_core/hooks/useAuth";
 import OnboardingModal from "./components/OnboardingModal";
+import PracticeAccessBoundary from "./components/PracticeAccessBoundary";
+import { moduleIntroductions } from "./data/practiceAccess";
 
 import { BetaExpiredModal } from "./components/BetaExpiredModal";
 import { PWAInstallPrompt } from "./components/PWAInstallPrompt";
@@ -88,23 +90,23 @@ function RouterSwitch() {
       <Route path="/api/auth/complete" component={AuthComplete} />
 
       {/* App */}
-      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/dashboard"><PracticeAccessBoundary><Dashboard /></PracticeAccessBoundary></Route>
       <Route path="/profile" component={Profile} />
 
       {/* 5S Modules */}
-      <Route path="/state" component={StateModule} />
-      <Route path="/story" component={StoryModule} />
-      <Route path="/standards" component={StandardsModule} />
+      <Route path="/state"><PracticeAccessBoundary introduction={moduleIntroductions.state}><StateModule /></PracticeAccessBoundary></Route>
+      <Route path="/story"><PracticeAccessBoundary introduction={moduleIntroductions.story}><StoryModule /></PracticeAccessBoundary></Route>
+      <Route path="/standards"><PracticeAccessBoundary introduction={moduleIntroductions.standards}><StandardsModule /></PracticeAccessBoundary></Route>
       <Route path="/habits"><Redirect to="/standards" replace /></Route>
-      <Route path="/strategy" component={StrategyModule} />
-      <Route path="/stewardship" component={StewardshipModule} />
+      <Route path="/strategy"><PracticeAccessBoundary introduction={moduleIntroductions.strategy}><StrategyModule /></PracticeAccessBoundary></Route>
+      <Route path="/stewardship"><PracticeAccessBoundary introduction={moduleIntroductions.stewardship}><StewardshipModule /></PracticeAccessBoundary></Route>
 
       {/* Pathways */}
       <Route path="/pathways" component={PathwaysListing} />
-      <Route path="/pathway/:slug" component={PathwayPage} />
+      <Route path="/pathway/:slug"><PracticeAccessBoundary><PathwayPage /></PracticeAccessBoundary></Route>
 
       {/* The Weave (journal) — /weave is canonical; /journal is legacy redirect only */}
-      <Route path="/weave" component={Journal} />
+      <Route path="/weave"><PracticeAccessBoundary><Journal /></PracticeAccessBoundary></Route>
       <Route path="/weave/:id" component={JournalEntry} />
       <Route path="/journal"><Redirect to="/weave" replace /></Route>
       <Route path="/journal/:id">{(params: { id: string }) => <Redirect to={`/weave/${params.id}`} replace />}</Route>
@@ -153,10 +155,10 @@ function RouterSwitch() {
       <Route path="/subscription/success" component={SubscriptionSuccess} />
 
       {/* First Honest Week */}
-      <Route path="/first-honest-week" component={FirstHonestWeek} />
+      <Route path="/first-honest-week"><PracticeAccessBoundary><FirstHonestWeek /></PracticeAccessBoundary></Route>
 
       {/* 6 Dimensions Life Map */}
-      <Route path="/dimensions" component={Dimensions} />
+      <Route path="/dimensions"><PracticeAccessBoundary><Dimensions /></PracticeAccessBoundary></Route>
 
       {/* Personal Library */}
       <Route path="/my-library" component={MyLibrary} />
@@ -167,13 +169,13 @@ function RouterSwitch() {
 
       {/* The Ground (formerly Before the Words) */}
       <Route path="/ground" component={BTWLanding} />
-      <Route path="/ground/ground-check" component={GroundCheck} />
-      <Route path="/ground/enter-the-ground" component={EnterTheGround} />
-      <Route path="/ground/return" component={ReturnToGround} />
-      <Route path="/ground/state" component={StateYouEnter} />
-      <Route path="/ground/prayers" component={LivingAsHeard} />
-      <Route path="/ground/gratitude" component={ThankingFromThere} />
-      <Route path="/ground/words" component={WordsWithWeight} />
+      <Route path="/ground/ground-check"><PracticeAccessBoundary><GroundCheck /></PracticeAccessBoundary></Route>
+      <Route path="/ground/enter-the-ground"><PracticeAccessBoundary><EnterTheGround /></PracticeAccessBoundary></Route>
+      <Route path="/ground/return"><PracticeAccessBoundary><ReturnToGround /></PracticeAccessBoundary></Route>
+      <Route path="/ground/state"><PracticeAccessBoundary><StateYouEnter /></PracticeAccessBoundary></Route>
+      <Route path="/ground/prayers"><PracticeAccessBoundary><LivingAsHeard /></PracticeAccessBoundary></Route>
+      <Route path="/ground/gratitude"><PracticeAccessBoundary><ThankingFromThere /></PracticeAccessBoundary></Route>
+      <Route path="/ground/words"><PracticeAccessBoundary><WordsWithWeight /></PracticeAccessBoundary></Route>
       <Route path="/ground/insights" component={ClosingTheGap} />
       <Route path="/ground/library" component={BTWLibrary} />
       <Route path="/ground/library/:slug" component={BTWArticlePage} />

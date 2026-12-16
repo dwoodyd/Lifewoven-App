@@ -25,6 +25,7 @@ import compression from "compression";
 import { Redis } from "ioredis";
 import { RedisStore } from "rate-limit-redis";
 import { getDb } from "../db";
+import { registerPublicConfig } from "./publicConfig";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -235,6 +236,8 @@ async function startServer() {
 
   // Storage proxy for /manus-storage/* assets (PWA icons, uploads)
   registerStorageProxy(app);
+
+  registerPublicConfig(app);
 
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);

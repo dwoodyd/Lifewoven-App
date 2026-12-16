@@ -1,4 +1,5 @@
 export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+import { getPlatformConfig } from "@/lib/platformConfig";
 
 // Generate an OAuth URL at runtime so redirect URI reflects the current origin.
 // Pass an optional returnPath (e.g. "/beta?ref=LW-XXXX-XXXX") to land on a
@@ -9,8 +10,7 @@ const REGISTERED_REDIRECT_HOST = "https://lifeosplatform-krrwopfb.manus.space";
 export type OAuthIntent = "signIn" | "signUp";
 
 export const getLoginUrl = (returnPath?: string, intent: OAuthIntent = "signIn") => {
-  const oauthPortalUrl = import.meta.env.VITE_OAUTH_PORTAL_URL;
-  const appId = import.meta.env.VITE_APP_ID;
+  const { oauthPortalUrl, appId } = getPlatformConfig();
   const currentOrigin = window.location.origin;
 
   // Always use the registered manus.space redirect URI for OAuth.

@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { ArrowLeft, Download, BookOpen, Lock, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import Nav from "@/components/Nav";
+import InlineSignInNotice from "@/components/InlineSignInNotice";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 
 export interface ArticleSection {
@@ -37,7 +37,7 @@ interface Props {
   article: ArticleData;
 }
 
-// Number of sections shown free before the gate
+// Number of sections shown to signed-in Explorers before the paid gate.
 const FREE_SECTIONS = 2;
 
 function renderBody(text: string) {
@@ -48,7 +48,7 @@ function renderBody(text: string) {
   );
 }
 
-function ArticlePaywall({ isAuthenticated, backHref }: { isAuthenticated: boolean; backHref: string }) {
+function ArticlePaywall({ backHref }: { backHref: string }) {
   return (
     <div className="relative mt-0 mb-16">
       {/* Fade overlay over the last visible section */}
@@ -69,33 +69,18 @@ function ArticlePaywall({ isAuthenticated, backHref }: { isAuthenticated: boolea
           Continue Reading
         </h3>
         <p className="text-base text-muted-foreground font-light mb-7 max-w-sm mx-auto leading-relaxed">
-          {isAuthenticated
-            ? "You have reached the next layer of this library piece. When you are ready, Seeker opens the full reading path and practice tools."
-            : "Sign in to keep this reading connected to your Lifewoven practice, or explore the next layer whenever it feels useful."}
+          You have reached the next layer of this library piece. When you are ready, Seeker opens the full reading path and practice tools.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          {isAuthenticated ? (
-            <>
-              <Button asChild size="lg" className="gap-2">
-                <Link href="/pricing?tier=seeker">
-                  <Sparkles className="h-4 w-4" />
-                  Explore the next layer
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href={backHref}>Not now</Link>
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button size="lg" className="gap-2" onClick={() => { window.location.href = getLoginUrl(window.location.pathname + window.location.search); }}>
-                Sign In to Continue
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/pricing">View Plans</Link>
-              </Button>
-            </>
-          )}
+          <Button asChild size="lg" className="gap-2">
+            <Link href="/pricing?tier=seeker">
+              <Sparkles className="h-4 w-4" />
+              Explore the next layer
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href={backHref}>Not now</Link>
+          </Button>
         </div>
         <p className="text-xs text-muted-foreground mt-5 font-light">
           Your free tools and saved work remain available.
@@ -106,7 +91,7 @@ function ArticlePaywall({ isAuthenticated, backHref }: { isAuthenticated: boolea
 }
 
 export default function ArticleReader({ article }: Props) {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
   const isAdmin = false;
   const { data: storeAccess } = trpc.store.getAccess.useQuery();
   const trackEvent = trpc.system.trackEvent.useMutation();
@@ -116,10 +101,14 @@ export default function ArticleReader({ article }: Props) {
   const membershipTier = (user as any)?.membershipTier as string | undefined;
   const hasPaidAccess = isAdmin || membershipTier === "oracle" || membershipTier === "seeker" || storeAccess?.level === "library";
 
-  // Gate applies when: logged out, or logged in as explorer (free tier)
-  const showGate = !hasPaidAccess && article.sections.length > FREE_SECTIONS;
+  // Guest/loading views never mount sections, even for a short article or stale paid cache.
+  const canReadSections = !loading && isAuthenticated;
+  const showGate = canReadSections && !hasPaidAccess && article.sections.length > FREE_SECTIONS;
+  const hasFullAccess = canReadSections && !showGate;
 
-  const visibleSections = showGate
+  const visibleSections = !canReadSections
+    ? []
+    : showGate
     ? article.sections.slice(0, FREE_SECTIONS)
     : article.sections;
 
@@ -128,7 +117,7 @@ export default function ArticleReader({ article }: Props) {
   }, [article.slug]);
 
   useEffect(() => {
-    if (!isAuthenticated || showGate || contentTracked.current) return;
+    if (!hasFullAccess || contentTracked.current) return;
     const markConsumed = () => {
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (scrollableHeight > 0 && window.scrollY / scrollableHeight >= 0.55 && !contentTracked.current) {
@@ -138,10 +127,10 @@ export default function ArticleReader({ article }: Props) {
     };
     window.addEventListener("scroll", markConsumed, { passive: true });
     return () => window.removeEventListener("scroll", markConsumed);
-  }, [article.slug, isAuthenticated, showGate, trackEvent]);
+  }, [article.slug, hasFullAccess, trackEvent]);
 
   const handleDownload = () => {
-    if (showGate) return; // prevent download on gated articles
+    if (!hasFullAccess) return; // prevent downloads before authentication or paid access
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
 
@@ -217,7 +206,7 @@ ${article.coda ? `<p class="coda">${article.coda}</p>` : ""}
               {article.backLabel}
             </Link>
           </Button>
-          {!showGate && (
+          {hasFullAccess && (
             <Button variant="outline" size="sm" className="gap-2 text-muted-foreground" onClick={handleDownload}>
               <Download className="h-3.5 w-3.5" />
               Download PDF
@@ -251,6 +240,14 @@ ${article.coda ? `<p class="coda">${article.coda}</p>` : ""}
 
         {/* Article body — gated or full */}
         <article className="prose-article">
+          {loading ? (
+            <p role="status" className="text-sm text-muted-foreground mb-8">Checking your session…</p>
+          ) : !isAuthenticated ? (
+            <InlineSignInNotice
+              title="Read in your private space"
+              description="This library piece is part of Lifewoven’s approach to a more coherent daily life. Sign in to explore the reading and connect it with your own practice."
+            />
+          ) : null}
           {visibleSections.map((s, i) => (
             <section key={i} className="mb-8">
               {s.heading && (
@@ -285,16 +282,16 @@ ${article.coda ? `<p class="coda">${article.coda}</p>` : ""}
           ))}
 
           {/* Paywall gate */}
-          {showGate && <ArticlePaywall isAuthenticated={isAuthenticated} backHref={article.backHref} />}
+          {showGate && <ArticlePaywall backHref={article.backHref} />}
 
           {/* Coda — only shown when full access */}
-          {!showGate && article.coda && (
+          {hasFullAccess && article.coda && (
             <p className="text-base italic text-muted-foreground border-t border-border pt-6 mt-8">{article.coda}</p>
           )}
         </article>
 
         {/* Back link bottom — only when full access */}
-        {!showGate && (
+        {hasFullAccess && (
           <div className="mt-16 pt-8 border-t border-border no-print">
             <Button asChild variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground -ml-2">
               <Link href={article.backHref}>
